@@ -1,0 +1,592 @@
+\documentclass[12pt,a4paper]{report}
+
+% =====================================
+% REQUIRED PACKAGES
+% =====================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{ragged2e}
+
+% =====================================
+% PAGE FORMATTING
+% =====================================
+
+\geometry{
+    left=1.25in,
+    right=1in,
+    top=1in,
+    bottom=1in
+}
+
+\onehalfspacing
+
+\begin{document}
+
+
+% =====================================
+% TITLE PAGE
+% =====================================
+
+\begin{titlepage}
+
+    \centering
+
+    \vspace*{0.5cm}
+
+   
+   % College Logo
+    \includegraphics[width=8cm]{college_logo.png}
+
+    \vspace{0.6cm}
+
+    \vspace{0.8cm}
+
+    {\fontsize{20}{24}\selectfont
+    \textbf{FUNDAMENTALS OF DATA SCIENCE}\par}
+    \vspace{1.2cm}
+
+    {\fontsize{34}{40}\selectfont
+    \textbf{SALES INSIGHTS}\par}
+
+    \vspace{0.5cm}
+
+    {\fontsize{18}{23}\selectfont
+    \textit{Data Analysis and Machine Learning}\par}
+
+    \vspace{1.3cm}
+
+    {\fontsize{24}{29}\selectfont
+    \textbf{PROJECT REPORT}\par}
+
+    \vspace{0.7cm}
+
+    {\fontsize{18}{23}\selectfont
+    \textbf{Fundamentals of Data Science}\par}
+
+    \vspace{1.3cm}
+
+    {\fontsize{20}{25}\selectfont
+    \textbf{Submitted By}\par}
+
+    \vspace{0.6cm}
+
+    {\fontsize{16}{22}\selectfont
+
+    \begin{tabular}{ll}
+
+        \textbf{Student Name} &
+        \textbf{SAP ID} \\[0.35cm]
+
+        Arnav Rai & 590027562 \\[0.25cm]
+
+        Ishi Agarwal & 590025685 \\[0.25cm]
+
+        Vasvi Sood & 590027632
+
+    \end{tabular}
+
+    }
+
+    \vfill
+
+    {\fontsize{18}{23}\selectfont
+    \textbf{B.Tech -- Semester III}\par}
+
+    \vspace{0.5cm}
+
+    {\fontsize{17}{22}\selectfont
+    Academic Year: 2026--2027\par}
+
+\end{titlepage}
+
+
+% =====================================
+% TABLE OF CONTENTS
+% =====================================
+
+\pagenumbering{roman}
+
+\tableofcontents
+
+\newpage
+
+
+% =====================================
+% MAIN REPORT
+% =====================================
+
+\pagenumbering{arabic}
+
+
+% =====================================
+% CHAPTER 1
+% =====================================
+
+\chapter{Problem Identification and Objectives}
+
+\begingroup
+\fontsize{12}{17}\selectfont
+
+Businesses require accurate sales data to understand sales performance,
+customer behaviour, profitability, and marketing effectiveness. This
+project uses a \textbf{Sales Insights dataset of 100 transactions} to
+apply data preprocessing, statistical analysis, dimensionality reduction,
+and regression.
+
+The main objectives are to:
+
+\begin{enumerate}
+
+    \item Clean missing values, duplicates, invalid values, and outliers.
+
+    \item Perform EDA and feature engineering.
+
+    \item Apply a \textbf{Two-Sample Z-Test} to compare Business and
+    Retail customer sales.
+
+    \item Apply \textbf{PCA} for dimensionality reduction.
+
+    \item Use \textbf{Simple Linear Regression} to study Marketing
+    Spend and Sales Amount.
+
+\end{enumerate}
+
+The study is limited to \textbf{100 sales transactions from 2025};
+therefore, the findings represent only the available dataset.
+
+\endgroup
+
+
+% =====================================
+% CHAPTER 2
+% =====================================
+
+\chapter{Data Collection and Understanding}
+
+\begingroup
+\fontsize{12}{17}\selectfont
+
+The dataset contains \textbf{100 sales transactions and 21 original
+attributes}. It includes customer, product, pricing, marketing,
+delivery, sales, and profit-related information.
+
+\begin{table}[H]
+
+\centering
+\small
+
+\caption{Main Dataset Attributes and Their Roles}
+
+\begin{tabular}{|p{3cm}|p{3cm}|p{7cm}|}
+
+\hline
+
+\textbf{Attribute Group} &
+\textbf{Type} &
+\textbf{Examples} \\ \hline
+
+Identifiers &
+Numeric/ID &
+Transaction ID \\ \hline
+
+Date &
+Date &
+Transaction Date \\ \hline
+
+Customer Details &
+Mixed &
+Age, Customer Type, City, Region \\ \hline
+
+Product Details &
+Categorical &
+Product Category \\ \hline
+
+Sales Details &
+Numeric &
+Unit Price, Quantity, Discount, Sales Amount \\ \hline
+
+Business Factors &
+Numeric &
+Marketing Spend, Cost, Profit, Rating \\ \hline
+
+Delivery/Payment &
+Mixed &
+Delivery Days, Payment Method \\ \hline
+
+\end{tabular}
+
+\end{table}
+
+Additional features such as \textbf{Average Price Per Item,
+Profit Percentage, and High Sales} were created during feature
+engineering.
+
+\endgroup
+
+
+% =====================================
+% CHAPTER 3
+% =====================================
+
+\chapter{Data Preprocessing and Cleaning}
+
+\begingroup
+\fontsize{12}{17}\selectfont
+
+The dataset was checked for missing values, duplicates, invalid values,
+and outliers before statistical analysis.
+
+\begin{table}[H]
+
+\centering
+\small
+
+\caption{Data Quality Checks and Actions}
+
+\begin{tabular}{|p{3cm}|p{10cm}|}
+
+\hline
+
+\textbf{Check} &
+\textbf{Action} \\ \hline
+
+Missing Values &
+Numerical values were filled using the median and categorical values
+using the mode. \\ \hline
+
+Duplicates &
+Duplicate records, if present, were removed. \\ \hline
+
+Data Types &
+Date values were converted into datetime format. \\ \hline
+
+Invalid Values &
+Age, Quantity, and Discount Percent were checked for invalid values.
+\\ \hline
+
+Outliers &
+Unit Price, Quantity, Marketing Spend, and Delivery Days were checked
+using the IQR method and extreme values were capped. \\ \hline
+
+Categorical Data &
+Categorical variables were converted into numerical form. \\ \hline
+
+Feature Scaling &
+Numerical features were standardized where required. \\ \hline
+
+\end{tabular}
+
+\end{table}
+
+After preprocessing, cleaned, encoded, and scaled data were prepared
+for EDA, PCA, hypothesis testing, and regression.
+
+\endgroup
+
+
+% =====================================
+% CHAPTER 4
+% =====================================
+
+\chapter{Exploratory Data Analysis}
+
+\begingroup
+\fontsize{12}{17}\selectfont
+
+The analysis was performed using \textbf{Pandas, NumPy, and Matplotlib}.
+Feature engineering created \textbf{Average Price Per Item,
+Profit Percentage, and High Sales}.
+
+Across all \textbf{100 transactions}, the mean Sales Amount was
+\textbf{INR 56,212.09}, while the median was
+\textbf{INR 26,474.47}. The standard deviation was
+\textbf{INR 75,953.21}, with values ranging from
+\textbf{INR 402.06 to INR 452,781.33}.
+
+The skewness was approximately \textbf{2.66}, indicating a positively
+skewed sales distribution.
+
+\begin{table}[H]
+
+\centering
+\small
+
+\caption{Sales Amount by Customer Type}
+
+\begin{tabular}{|l|c|r|r|}
+
+\hline
+
+\textbf{Customer Type} &
+\textbf{Records} &
+\textbf{Mean Sales (INR)} &
+\textbf{Total Sales (INR)} \\ \hline
+
+Business &
+28 &
+74,855.66 &
+2,095,958.58 \\ \hline
+
+Retail &
+65 &
+36,536.49 &
+2,374,872.17 \\ \hline
+
+Wholesale &
+5 &
+200,979.56 &
+1,004,897.81 \\ \hline
+
+\end{tabular}
+
+\end{table}
+
+Among product categories, \textbf{Electronics} generated the highest
+total sales, followed by \textbf{Furniture}.
+
+Histograms, box plots, and a correlation heatmap were used to understand
+sales distributions and relationships among numerical variables.
+
+\endgroup
+
+
+% =====================================
+% CHAPTER 5
+% =====================================
+
+\chapter{Hypothesis Testing}
+
+\begingroup
+\fontsize{12}{17}\selectfont
+
+A \textbf{Two-Sample Z-Test} was performed to determine whether there
+was a significant difference between the mean Sales Amount of Business
+and Retail customers.
+
+The significance level was:
+
+\[
+\alpha = 0.05
+\]
+
+The hypotheses were:
+
+\[
+H_0 : \mu_B = \mu_R
+\]
+
+\[
+H_1 : \mu_B \neq \mu_R
+\]
+
+The Business group contained \textbf{28 observations} with an average
+Sales Amount of \textbf{INR 74,855.66}, while the Retail group contained
+\textbf{65 observations} with an average Sales Amount of
+\textbf{INR 36,536.49}.
+
+The test produced:
+
+\[
+Z \approx 2.95
+\]
+
+and
+
+\[
+p \approx 0.0032
+\]
+
+Since
+
+\[
+0.0032 < 0.05,
+\]
+
+the null hypothesis $H_0$ was \textbf{rejected}.
+
+Therefore, there is a \textbf{statistically significant difference}
+between the mean Sales Amount of Business and Retail customers.
+Business customers had a higher average Sales Amount in the available
+dataset.
+
+\endgroup
+
+
+% =====================================
+% CHAPTER 6
+% =====================================
+
+\chapter{Dimensionality Reduction}
+
+\begingroup
+\fontsize{12}{17}\selectfont
+
+\textbf{Principal Component Analysis (PCA)} was applied to
+\textbf{10 numerical features}: Customer Age, Unit Price, Quantity,
+Discount Percent, Cost Per Unit, Marketing Spend, Customer Rating,
+Delivery Days, Sales Amount, and Profit.
+
+Before PCA, the selected features were standardized using:
+
+\[
+Z = \frac{X-\mu}{\sigma}
+\]
+
+The covariance matrix, eigenvalues, and eigenvectors were then used
+to obtain the principal components.
+
+\begin{table}[H]
+
+\centering
+\small
+
+\caption{PCA Explained Variance}
+
+\begin{tabular}{|l|c|}
+
+\hline
+
+\textbf{Principal Component} &
+\textbf{Explained Variance} \\ \hline
+
+PC1 &
+30.32\% \\ \hline
+
+PC2 &
+14.93\% \\ \hline
+
+\textbf{PC1 + PC2} &
+\textbf{45.25\%} \\ \hline
+
+\end{tabular}
+
+\end{table}
+
+PC1 and PC2 together explain approximately
+\textbf{45.25\% of the total variance}.
+
+The two principal components were used to represent the original
+10-dimensional numerical data in a two-dimensional PCA plot.
+
+\endgroup
+
+
+% =====================================
+% CHAPTER 7
+% =====================================
+
+\chapter{Machine Learning Implementation}
+
+\begingroup
+\fontsize{12}{17}\selectfont
+
+\textbf{Simple Linear Regression} was used to examine the relationship
+between Marketing Spend and Sales Amount.
+
+Marketing Spend was taken as the independent variable ($X$), while
+Sales Amount was the dependent variable ($Y$). After removing missing
+values, \textbf{96 observations} were used.
+
+The regression equation obtained was:
+
+\[
+\hat{Y} = 54,774.01 + 4.572X
+\]
+
+The model results are summarized below:
+
+\begin{table}[H]
+
+\centering
+\small
+
+\caption{Linear Regression Results}
+
+\begin{tabular}{|l|c|}
+
+\hline
+
+\textbf{Measure} &
+\textbf{Value} \\ \hline
+
+Observations &
+96 \\ \hline
+
+Intercept ($b_0$) &
+54,774.01 \\ \hline
+
+Slope ($b_1$) &
+4.572 \\ \hline
+
+Correlation ($r$) &
+0.0866 \\ \hline
+
+$R^2$ &
+0.0075 \\ \hline
+
+Variance Explained &
+0.75\% \\ \hline
+
+\end{tabular}
+
+\end{table}
+
+The correlation coefficient of \textbf{$r = 0.0866$} indicates a very
+weak positive relationship between Marketing Spend and Sales Amount.
+The $R^2$ value of \textbf{0.0075} means that Marketing Spend explains
+only about \textbf{0.75\%} of the variation in Sales Amount.
+
+Therefore, Marketing Spend alone is a weak predictor of Sales Amount.
+Other factors such as Quantity, Unit Price, Discount Percent, Product
+Category, and Customer Type may also influence sales.
+
+\endgroup
+
+
+% =====================================
+% CHAPTER 8
+% =====================================
+
+\chapter{Conclusion and Limitations}
+
+\begingroup
+\fontsize{12}{17}\selectfont
+
+The \textbf{Sales Insights} project demonstrated a complete data science
+workflow involving \textbf{data preprocessing, EDA, feature engineering,
+hypothesis testing, PCA, and regression}.
+
+The Z-Test showed a statistically significant difference between
+Business and Retail customer sales with a p-value of approximately
+\textbf{0.0032}.
+
+PCA reduced 10 numerical features, with PC1 and PC2 together explaining
+approximately \textbf{45.25\% of the total variance}.
+
+Linear Regression showed that Marketing Spend alone is a weak predictor
+of Sales Amount, with an $R^2$ value of only \textbf{0.0075}.
+
+The main limitation of the project is the relatively small dataset of
+only \textbf{100 transactions}. Sales may also depend on several
+variables that were not included together in the regression model.
+
+Future analysis can use larger datasets and multiple predictors to
+improve the accuracy of predictive models.
+
+Overall, the project provided practical experience in data cleaning,
+visualization, statistical testing, dimensionality reduction, and
+predictive modelling using concepts from the
+\textbf{Fundamentals of Data Science} course.
+
+\endgroup
+
+
+\end{document}
